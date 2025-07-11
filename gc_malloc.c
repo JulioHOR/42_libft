@@ -6,7 +6,7 @@
 /*   By: juhenriq <dev@juliohenrique.com>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 16:04:12 by jhualves          #+#    #+#             */
-/*   Updated: 2025/06/09 21:48:18 by juhenriq         ###   ########.fr       */
+/*   Updated: 2025/07/11 14:05:47 by juhenriq         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,16 +65,19 @@ t_gc_malloc	*_get_gc_malloc(void)
 void	gc_free(void *ptr)
 {
 	t_gc_malloc	*gc_malloc;
+	int			ptr_found;
 	int			i;
 
 	if (!ptr)
 		return ;
 	gc_malloc = _get_gc_malloc();
+	ptr_found = 0;
 	i = 0;
 	while (i < gc_malloc->ptr_spaces)
 	{
 		if (gc_malloc->array[i] == ptr)
 		{
+			ptr_found = 1;
 			free(gc_malloc->array[i]);
 			gc_malloc->array[i] = NULL;
 			gc_malloc->ptr_used_spaces--;
@@ -82,6 +85,8 @@ void	gc_free(void *ptr)
 		}
 		i++;
 	}
+	if (!ptr_found)
+		free(ptr);
 }
 
 void	*gc_malloc(size_t size)
