@@ -6,7 +6,7 @@
 #    By: juhenriq <dev@juliohenrique.com>           +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/10/17 19:42:29 by juhenriq          #+#    #+#              #
-#    Updated: 2025/06/03 01:59:04 by juhenriq         ###   ########.fr        #
+#    Updated: 2025/11/05 00:34:55 by juhenriq         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -50,7 +50,7 @@ FT_PRINTF_SRCS = ft_printf/ft_printf.c ft_printf/prepare_string.c \
 	ft_printf/flag_precision_utils.c ft_printf/flag_utils.c
 
 GET_NEXT_LINE_SRCS = get_next_line/get_next_line.c \
-	get_next_line/get_next_line_utils.c
+	get_next_line/get_next_line_utils.c get_next_line/get_next_line_utils_2.c
 
 OBJS = $(SRCS:.c=.o)
 

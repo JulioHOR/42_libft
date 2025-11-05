@@ -6,7 +6,7 @@
 /*   By: juhenriq <dev@juliohenrique.com>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/13 21:24:16 by juhenriq          #+#    #+#             */
-/*   Updated: 2025/06/08 03:54:43 by juhenriq         ###   ########.fr       */
+/*   Updated: 2025/11/05 00:52:51 by juhenriq         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,12 +111,16 @@ char	*get_next_line(int fd)
 	if (fd < 0)
 		return (NULL);
 	curr_tfd = get_fd_ptr(fd, &head_tfd);
-	if (!(head_tfd))
+	if (!head_tfd)
+	{
 		head_tfd = curr_tfd;
-	if (!(curr_tfd))
+		// get_head_tfd(head_tfd);
+	}
+	if (!curr_tfd)
 		return (NULL);
 	result_string = get_string(curr_tfd);
-	if (!(result_string))
+	if (!result_string)
 		return (free_this_node(&head_tfd, curr_tfd));
+	curr_tfd = NULL;
 	return (result_string);
 }

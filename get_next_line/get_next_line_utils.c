@@ -6,7 +6,7 @@
 /*   By: juhenriq <dev@juliohenrique.com>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/13 21:25:38 by juhenriq          #+#    #+#             */
-/*   Updated: 2025/06/08 03:55:32 by juhenriq         ###   ########.fr       */
+/*   Updated: 2025/11/05 00:55:24 by juhenriq         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,10 +74,10 @@ int	alloc_more(t_fd *curr_tfd)
 	if (new_size <= BUFFER_SIZE)
 		new_size = (BUFFER_SIZE + 1);
 	new_string = (char *) gc_malloc((new_size));
-	if (!(new_string))
+	if (!new_string)
 		return (-1);
 	curr_tfd->cont_max_sz_bytes = new_size;
-	if ((!(new_string)) && (!(curr_tfd->content)))
+	if ((!new_string) && (!curr_tfd->content))
 		return (-1);
 	i = 0;
 	while (i <= curr_tfd->filld_size)
@@ -138,6 +138,7 @@ void	*free_this_node(t_fd **tfd_head, t_fd *target_tfd_for_removal)
 	if (i_tfd == *tfd_head)
 		*tfd_head = i_tfd->next_tfd;
 	gc_free(i_tfd->content);
+	i_tfd->content = NULL;
 	gc_free(i_tfd);
 	return (NULL);
 }
